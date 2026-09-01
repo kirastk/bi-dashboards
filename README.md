@@ -1,61 +1,60 @@
-# BI-дашборды
+# BI Dashboards
 
-Учебные проекты по бизнес-аналитике и визуализации данных в **Power BI**.
-Работы выполнены на семинарах по кейсам бизнес-аналитики (НИУ ВШЭ).
+Business intelligence and data visualisation work in **Power BI**, built during
+business analytics case seminars at HSE University.
 
 ---
 
-## Рейтинги ресторанов
+## Restaurant Ratings
 
-Интерактивный дашборд по анализу потребительских рейтингов ресторанов:
-как оценки зависят от характеристик заведения и профиля посетителя.
+An interactive dashboard exploring how restaurant ratings relate to venue features
+and customer demographics.
 
-### Данные
+### Data
 
-Публичный учебный датасет **[Restaurant & Consumer Data (UCI)](https://archive.ics.uci.edu/dataset/232/restaurant+consumer+data)** —
-рейтинги ресторанов и анкеты посетителей: кухни, способы оплаты, парковка,
-демография (семейный статус, вес/ИМT и т.д.). Рейтинги по шкале 0–2 в трёх
-разрезах: еда, сервис, общий.
+Public academic dataset — **[Restaurant & Consumer Data (UCI)](https://archive.ics.uci.edu/dataset/232/restaurant+consumer+data)**:
+restaurant attributes (cuisine, payment methods, parking, alcohol service) joined
+with consumer profiles and ratings. Ratings are scored 0–2 across three dimensions:
+food, service and overall.
 
-Файлы данных — в [`restaurant-ratings/data/`](restaurant-ratings/data).
+Source files are in [`restaurant-ratings/data/`](restaurant-ratings/data).
 
-### Что построено
+### Page 1 — Ratings by segment
 
-Дашборд на две страницы:
+![Restaurant ratings dashboard](restaurant-ratings/screenshots/ratings.png)
 
-**1. Рейтинги в разрезах**
+- Average food / service / overall ratings per venue, driven by a rating-type selector
+- Rating distribution by alcohol service, parking type and marital status
 
-![Рейтинги ресторанов](restaurant-ratings/screenshots/ratings.png)
+### Page 2 — Cuisines and visit patterns
 
-- Средние рейтинги (еда / сервис / общий) по заведениям
-- Распределение рейтинга по наличию алкоголя, виду парковки и семейному статусу
+![Cuisines and visits dashboard](restaurant-ratings/screenshots/cuisines.png)
 
-**2. Кухни и посещаемость**
+- Top 10 cuisines by number of visits
+- Average visits per person segmented by customer weight category (BMI)
 
-![Кухни и визиты](restaurant-ratings/screenshots/cuisines.png)
+### Findings
 
-- Топ-10 популярных кухонь по числу визитов
-- Средняя посещаемость в разрезе категории веса (ИМТ) посетителей
+- **Marital status tracks strongly with ratings.** Married customers rate highest
+  (food ≈ 1.61), single customers sit mid-range (≈ 1.19), and widowed customers rate
+  lowest (≈ 0.71) — a spread wider than any venue feature in the dataset.
+- **Valet parking** venues score higher across all three rating dimensions than
+  venues with public, none, or unspecified parking.
+- **Venues serving alcohol** rate slightly higher on average than those that do not.
+- **Mexican cuisine** dominates visit counts, ahead of American and pizzeria by a
+  wide margin — worth remembering that the dataset was collected in Mexico, so this
+  reflects the sample, not a general preference.
 
-### Ключевые наблюдения
-
-- **Семейный статус сильно связан с оценками:** женатые посетители ставят заметно
-  выше (еда ≈ 1.61), одинокие — средне (≈ 1.19), вдовцы — ниже всех (≈ 0.71).
-- **Valet parking** сопровождается более высокими рейтингами по всем трём метрикам,
-  чем обычная/отсутствующая парковка.
-- При **подаче алкоголя** оценки в среднем немного выше, чем без него.
-- **Mexican** — самая посещаемая кухня в выборке с большим отрывом.
-
-### Стек
+### Tech stack
 
 `Power BI` · `Excel / Power Query` · `CSV`
 
-### Структура
+### Structure
 
 ```
 restaurant-ratings/
 ├── screenshots/
-│   ├── ratings.png     # страница 1: рейтинги в разрезах
-│   └── cuisines.png    # страница 2: кухни и посещаемость
-└── data/               # исходные CSV (публичный датасет UCI)
+│   ├── ratings.png     # page 1: ratings by segment
+│   └── cuisines.png    # page 2: cuisines and visit patterns
+└── data/               # source CSVs (public UCI dataset)
 ```
